@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "405714218403",
+    "project_id": "jwellery-shop-78d36",
+    "storage_bucket": "jwellery-shop-78d36.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405714218403:android:39cc07f620c9f818affe16",
+        "android_client_info": {
+          "package_name": "com.example.jwellers"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_7J-zwen3bH8Q1ybVTEvyBlSqr3wKKsg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:405714218403:android:de8302b5a03b1772affe16",
+        "android_client_info": {
+          "package_name": "com.example.jwellery_shop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_7J-zwen3bH8Q1ybVTEvyBlSqr3wKKsg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
