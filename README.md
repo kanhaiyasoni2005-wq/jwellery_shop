@@ -1,87 +1,26 @@
-import 'package:flutter/material.dart';
-import 'package:jwellery_shop/features/api_fatch/presentation/controller/currency_api_services.dart';
-import 'package:jwellery_shop/features/api_fatch/presentation/controller/metal_api_service.dart';
+# Jewellery Shop
 
+A Flutter app for browsing jewellery, checking reference metal rates, and managing a basic customer ledger (khata). Firebase and Provider connect the catalog and ledger screens to Cloud Firestore.
 
-class MetalProvider extends ChangeNotifier {
+## App sections
 
-  final MetalApiService _metalApiService =
-      MetalApiService();
+| Section | What it does |
+| --- | --- |
+| Home | Loads jewellery products and filters them by category. |
+| Metal | Uses metal prices and a USD-to-INR exchange rate to estimate INR per gram. |
+| Create Khata | Creates and lists customer-ledger records in Firestore. |
 
-  final CurrencyApiService _currencyApiService =
-      CurrencyApiService();
+The metal provider converts prices quoted per troy ounce to prices per gram, then applies the exchange rate. It estimates 22K and 18K gold from the 24K rate using purity ratios. These are reference rates, not final retail quotes.
 
-  double? gold24k;
-  double? gold22k;
-  double? gold18k;
-  double? silver;
+## Run locally
 
-  double? usdToInr;
+Install Flutter with Dart `^3.10.7` support. Configure a development Firebase project and use test data. The metal-rate screen requires network access to the configured price and currency services.
 
-  bool isLoading = false;
+```sh
+git clone https://github.com/kanhaiyasoni2005-wq/jwellery_shop.git
+cd jwellery_shop
+flutter pub get
+flutter run
+```
 
-  String? error;
-
-  Future<void> fetchMetalPrices() async {
-
-    try {
-
-      isLoading = true;
-      error = null;
-
-      notifyListeners();
-
-      // Gold price USD / troy ounce
-      final goldUsd =
-          await _metalApiService.getGoldPrice();
-
-      // Silver price USD / troy ounce
-      final silverUsd =
-          await _metalApiService.getSilverPrice();
-
-      // USD -> INR
-      final exchangeRate =
-          await _currencyApiService.getUsdToInr();
-
-      usdToInr = exchangeRate;
-
-      // Troy ounce -> gram
-      const double troyOunceToGram =
-          31.1034768;
-
-      // Gold USD/gram
-      final goldUsdPerGram =
-          goldUsd / troyOunceToGram;
-
-      // Silver USD/gram
-      final silverUsdPerGram =
-          silverUsd / troyOunceToGram;
-
-      // Gold 24K INR/gram
-      gold24k =
-          goldUsdPerGram * exchangeRate;
-
-      // 22K = 24K × 22/24
-      gold22k =
-          gold24k! * (22 / 24);
-
-      // 18K = 24K × 18/24
-      gold18k =
-          gold24k! * (18 / 24);
-
-      // Silver INR/gram
-      silver =
-          silverUsdPerGram * exchangeRate;
-
-    } catch (e) {
-
-      error = e.toString();
-
-    } finally {
-
-      isLoading = false;
-
-      notifyListeners();
-    }
-  }
-}
+`lib/features/home/` contains the catalog, `lib/features/api_fatch/` contains the rate services and UI, and `lib/features/bill_book/` contains the khata flow. `lib/bottomnavigation.dart` connects the three sections.
